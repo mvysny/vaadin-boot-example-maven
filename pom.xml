@@ -78,6 +78,16 @@
             <artifactId>vaadin-boot</artifactId>
             <version>13.7</version>
         </dependency>
+        <!-- Vaadin Boot embeds Jetty, so no container provides the servlet API. vaadin-bom manages
+             jakarta.servlet-api to 'provided' (right for a WAR, wrong here), which drops it from
+             both the exec:java runtime classpath and the assembly's lib/, so neither dev mode nor
+             the packaged zip starts. See https://github.com/mvysny/vaadin-boot/issues/40 .
+             Version comes from vaadin-bom; only the scope is overridden here. -->
+        <dependency>
+            <groupId>jakarta.servlet</groupId>
+            <artifactId>jakarta.servlet-api</artifactId>
+            <scope>compile</scope>
+        </dependency>
 
         <!-- Added to provide logging output as Vaadin uses -->
         <!-- the unbound SLF4J no-operation (NOP) logger implementation -->
