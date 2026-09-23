@@ -12,7 +12,7 @@
         <maven.compiler.target>21</maven.compiler.target>
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
         <project.reporting.outputEncoding>UTF-8</project.reporting.outputEncoding>
-        <vaadin.version>25.2.8</vaadin.version>
+        <vaadin.version>25.3.0</vaadin.version>
     </properties>
 
     <repositories>
@@ -71,16 +71,6 @@
             <groupId>com.github.mvysny.vaadin-boot</groupId>
             <artifactId>vaadin-boot</artifactId>
             <version>13.7</version>
-        </dependency>
-        <!-- Vaadin Boot embeds Jetty, so no container provides the servlet API. vaadin-bom manages
-             jakarta.servlet-api to 'provided' (right for a WAR, wrong here), which drops it from
-             both the exec:java runtime classpath and the assembly's lib/, so neither dev mode nor
-             the packaged zip starts. See https://github.com/mvysny/vaadin-boot/issues/40 .
-             Version comes from vaadin-bom; only the scope is overridden here. -->
-        <dependency>
-            <groupId>jakarta.servlet</groupId>
-            <artifactId>jakarta.servlet-api</artifactId>
-            <scope>compile</scope>
         </dependency>
 
         <!-- Added to provide logging output as Vaadin uses -->
