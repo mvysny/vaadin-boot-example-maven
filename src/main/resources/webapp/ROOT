@@ -1,1 +1,2 @@
-Don't delete this file; see Main.java for details.
+Don't delete this file: Vaadin Boot finds the webapp root on the classpath through it, and
+refuses to start without it. Its content doesn't matter.

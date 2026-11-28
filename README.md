@@ -7,9 +7,8 @@ A demo project showing the possibility of running a Vaadin app from an
 embedded Jetty, as a simple `main()` method. Uses [Vaadin Boot](https://github.com/mvysny/vaadin-boot). Requires Java 21+.
 
 Both the development and production modes are supported. Also, the project
-demoes packaging itself as a zip file containing
-a list of jars and a runner script. See "Packaging for production" below
-for more details.
+demoes packaging itself as a zip file containing a list of jars and a runner
+script.
 
 > Looking for **Vaadin Gradle** version? See [vaadin-boot-example-gradle](https://github.com/mvysny/vaadin-boot-example-gradle)
 
