@@ -12,7 +12,7 @@ script.
 ## Promises
 
 - **A plain `main()`, no Spring.** Vaadin Boot starts embedded Jetty from `Main`: no Spring or Spring Boot, no WAR, no external servlet container.
-- **Dev and production modes both run.** `exec:java` with live reload, and the `-Pproduction` zip/tar.gz (plus the Docker image built from it) start as shipped.
+- **Dev and production modes both run.** `exec:java` with live reload, and the packaged zip/tar.gz (plus the Docker image built from it) start as shipped.
 - **A skeleton to copy.** Only the classes and dependencies needed to show both modes, the packaging and a browserless test; anything more belongs in the app built from it.
 
 ## Design docs
@@ -40,7 +40,7 @@ Every fact lives in exactly one of these; the others link to it.
 - `src/main/frontend/` — the Vite-managed frontend; `index.html` is Vaadin's.
 - `src/test/java/com/vaadin/starter/skeleton/` — the Karibu-Testing tests.
 - `src/main/assembly/zip.xml`, `src/main/scripts/app` — production packaging: `target/*.zip` and `target/*.tar.gz`, each holding `lib/` (every runtime jar except `vaadin-dev`) and the `bin/app` launcher.
-- `Dockerfile` — a multi-stage build that packages with `-Pproduction` and runs the unpacked tarball on `eclipse-temurin:21`.
+- `Dockerfile` — a multi-stage build that runs `package` and then the unpacked tarball on `eclipse-temurin:21`.
 
 ## Conventions
 
@@ -55,10 +55,10 @@ Every fact lives in exactly one of these; the others link to it.
 - `./mvnw test && design/verify_design_tripwires.sh` — the tests, then the doc-layer checks; run both before calling a change done.
 - `./mvnw test -Dtest=MainViewTest#testGreeting` — one test.
 - `./mvnw -C exec:java` — dev mode (Vite live reload) at <http://localhost:8080>; press Enter in the console to stop.
-- `./mvnw -C clean package -Pproduction` — the release build: optimized frontend bundle, `target/*.zip` and `target/*.tar.gz`.
+- `./mvnw -C clean package` — the release build (no profile: `build-frontend` always runs): optimized frontend bundle, `target/*.zip` and `target/*.tar.gz`.
 - `unzip target/*.zip -d dist && dist/bin/app` — run the production artifact.
 - `docker build -t test/vaadin-boot-example-maven:latest .` then `docker run --rm -ti -p8080:8080 -m256m test/vaadin-boot-example-maven` — the Docker image.
-- CI (`.github/workflows/maven.yml`, on push and pull request): `./mvnw -C -B -e -V clean install -Pproduction` on JDK 21 and 25, plus `design/verify_design_tripwires.sh` in a job of its own.
+- CI (`.github/workflows/maven.yml`, on push and pull request): `./mvnw -C -B -e -V clean install` on JDK 21 and 25, plus `design/verify_design_tripwires.sh` in a job of its own.
 
 ## Skills this project follows
 
