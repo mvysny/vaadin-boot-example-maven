@@ -37,7 +37,7 @@ Every fact lives in exactly one of these; the others link to it.
 - `src/main/java/com/vaadin/starter/skeleton/` — the whole app in one package: the entry point `Main`, `AppShell` for app-wide config (`@PWA`, stylesheets), `Bootstrap` for one-time init/teardown, and the `@Route` views.
 - `src/main/resources/webapp/` — the webapp root: `styles.css`, the `ROOT` marker.
 - `src/main/resources/META-INF/resources/icons/icon.png` — the PWA icon, outside `webapp/` because the production build looks for it on the classpath only (Vaadin Boot README, "PWA icon").
-- `src/main/frontend/` — the Vite-managed frontend; `index.html` is Vaadin's.
+- `src/main/frontend/` — the Vite-managed frontend.
 - `src/test/java/com/vaadin/starter/skeleton/` — the Karibu-Testing tests.
 - `src/main/assembly/zip.xml`, `src/main/scripts/app` — production packaging: `target/*.zip` and `target/*.tar.gz`, each holding `lib/` (every runtime jar except `vaadin-dev`) and the `bin/app` launcher.
 - `Dockerfile` — a multi-stage build that runs `package` and then the unpacked tarball on `eclipse-temurin:21`.
