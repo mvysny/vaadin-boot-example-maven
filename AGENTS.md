@@ -40,6 +40,7 @@ Every fact lives in exactly one of these; the others link to it.
 - `src/main/frontend/` — the Vite-managed frontend.
 - `src/test/java/com/vaadin/starter/skeleton/` — the Karibu-Testing tests.
 - `src/main/assembly/zip.xml`, `src/main/scripts/app` — production packaging: `target/*.zip` and `target/*.tar.gz`, each holding `lib/` (every runtime jar except `vaadin-dev`) and the `bin/app` launcher.
+- `Procfile`, `system.properties`, `.env` — what a Heroku buildpack reads, v-herd.app's included ([Shepherd's guide](https://mvysny.github.io/shepherd-traefik/user/prepare-your-repo.html)): `.env` copies the runtime jars, Vaadin's development tooling excluded, into `target/dependency/`, and the `Procfile` starts `Main` on them and the project's jar.
 - `Dockerfile` — a multi-stage build that runs `package` and then the unpacked tarball on `eclipse-temurin:21`.
 
 ## Conventions
